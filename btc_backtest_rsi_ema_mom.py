@@ -27,11 +27,11 @@ print()
 # === 기술적 지표 계산 ===
 print("기술적 지표 계산 중...")
 
-# RSI(15) 계산
+# RSI(15) 계산 - EWM 방식
 def calculate_rsi(data, period=14):
     delta = data.diff()
-    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
-    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+    gain = (delta.where(delta > 0, 0)).ewm(span=period, adjust=False).mean()
+    loss = (-delta.where(delta < 0, 0)).ewm(span=period, adjust=False).mean()
     rs = gain / loss
     rsi = 100 - (100 / (1 + rs))
     return rsi
